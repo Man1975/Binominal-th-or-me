@@ -2,6 +2,8 @@
 <html lang="fr">
 <head>
   <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Carte conceptuelle interactive du théorème binomial avec exemples et formules mathématiques">
   <title>Carte Conceptuelle : Théorème Binomial</title>
   <link rel="stylesheet" href="style.css">
   <!-- MathJax -->
@@ -10,77 +12,178 @@
     src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-  <h1>🧠 Carte Conceptuelle : Théorème Binomial</h1>
+  <header>
+    <h1>🧠 Carte Conceptuelle : Théorème Binomial</h1>
+    <p class="subtitle">Explorez les concepts clés du théorème binomial de manière interactive</p>
+  </header>
 
-  <div class="tabs">
-    <button class="tab-button active" data-tab="expansion">Expansion</button>
-    <button class="tab-button" data-tab="general">Terme Général</button>
-    <button class="tab-button" data-tab="middle">Terme du Milieu</button>
-    <button class="tab-button" data-tab="fractional">Fractionnaire</button>
-    <button class="tab-button" data-tab="coefficients">Coefficients Binomiaux</button>
-    <button class="tab-button" data-tab="results">Résultats Importants</button>
-  </div>
+  <main>
+    <nav class="tabs" role="tablist" aria-label="Navigation des concepts">
+      <button class="tab-button active" data-tab="expansion" role="tab" aria-selected="true" aria-controls="expansion">
+        Expansion
+      </button>
+      <button class="tab-button" data-tab="general" role="tab" aria-selected="false" aria-controls="general">
+        Terme Général
+      </button>
+      <button class="tab-button" data-tab="middle" role="tab" aria-selected="false" aria-controls="middle">
+        Terme du Milieu
+      </button>
+      <button class="tab-button" data-tab="fractional" role="tab" aria-selected="false" aria-controls="fractional">
+        Fractionnaire
+      </button>
+      <button class="tab-button" data-tab="coefficients" role="tab" aria-selected="false" aria-controls="coefficients">
+        Coefficients Binomiaux
+      </button>
+      <button class="tab-button" data-tab="results" role="tab" aria-selected="false" aria-controls="results">
+        Résultats Importants
+      </button>
+    </nav>
 
-  <div class="tab-content active" id="expansion">
-    <h2>Expansion</h2>
-    <p>Pour \( n \in \mathbb{N} \) :</p>
-    <p>\[(a + b)^n = \sum_{r=0}^n \binom{n}{r} a^{n-r} b^r\]</p>
-    <p><strong>Exemple :</strong> \( (a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3 \)</p>
+    <div class="tab-content active" id="expansion" role="tabpanel" aria-labelledby="expansion-tab">
+      <h2>📊 Expansion</h2>
+      
+      <section class="content-section">
+        <h3>Pour \( n \in \mathbb{N} \) (entiers naturels)</h3>
+        <div class="formula-box">
+          <p>\[(a + b)^n = \sum_{r=0}^n \binom{n}{r} a^{n-r} b^r\]</p>
+        </div>
+        <div class="example-box">
+          <strong>Exemple :</strong>
+          <p>\( (a + b)^3 = a^3 + 3a^2b + 3ab^2 + b^3 \)</p>
+        </div>
+      </section>
 
-    <p>Pour \( n \in \mathbb{Z}^- \) :</p>
-    <p>\[(1 + x)^{-n} = \sum_{r=0}^\infty (-1)^r \binom{n + r -1}{r} x^r\]</p>
-    <p><strong>Exemple :</strong> \( (1 + x)^{-1} = 1 - x + x^2 - x^3 + \cdots \)</p>
-  </div>
+      <section class="content-section">
+        <h3>Pour \( n \in \mathbb{Z}^- \) (entiers négatifs)</h3>
+        <div class="formula-box">
+          <p>\[(1 + x)^{-n} = \sum_{r=0}^\infty (-1)^r \binom{n + r -1}{r} x^r\]</p>
+        </div>
+        <div class="example-box">
+          <strong>Exemple :</strong>
+          <p>\( (1 + x)^{-1} = 1 - x + x^2 - x^3 + \cdots \)</p>
+        </div>
+      </section>
+    </div>
 
-  <div class="tab-content" id="general">
-    <h2>Terme Général</h2>
-    <p>\[T_{r+1} = \binom{n}{r} a^{n-r} b^r\]</p>
-    <p>Depuis la fin : \[T_{r+1} = T_{n-r+1}\]</p>
-    <p><strong>Exemple :</strong> Dans \( (2x + 3)^5 \), le 3<sup>e</sup> terme est :</p>
-    <p>\[T_3 = \binom{5}{2} (2x)^3 \cdot 3^2 = 10 \cdot 8x^3 \cdot 9 = 720x^3\]</p>
-  </div>
+    <div class="tab-content" id="general" role="tabpanel" aria-labelledby="general-tab">
+      <h2>🎯 Terme Général</h2>
+      
+      <section class="content-section">
+        <h3>Formule du terme général</h3>
+        <div class="formula-box">
+          <p>\[T_{r+1} = \binom{n}{r} a^{n-r} b^r\]</p>
+        </div>
+        <p class="note">Le terme \( T_{r+1} \) représente le \( (r+1) \)-ième terme dans l'expansion.</p>
+      </section>
 
-  <div class="tab-content" id="middle">
-    <h2>Terme(s) du Milieu</h2>
-    <p>Si \( n \) est pair : \[\text{Terme du milieu} = T_{\frac{n}{2} + 1}\]</p>
-    <p>Si \( n \) est impair : \[T_{\frac{n+1}{2}},\quad T_{\frac{n+3}{2}}\]</p>
-    <p><strong>Exemple :</strong> Dans \( (x + 1)^4 \), le terme du milieu est :</p>
-    <p>\[T_3 = \binom{4}{2}x^2 = 6x^2\]</p>
-  </div>
+      <section class="content-section">
+        <h3>Depuis la fin</h3>
+        <div class="formula-box">
+          <p>\[T_{r+1} = T_{n-r+1}\]</p>
+        </div>
+      </section>
 
-  <div class="tab-content" id="fractional">
-    <h2>Théorème Binomial Fractionnaire</h2>
-    <p>Pour \( |x| < 1 \), \( n \in \mathbb{Q} \) :</p>
-    <p>\[(1 + x)^n = 1 + nx + \frac{n(n-1)}{2!}x^2 + \frac{n(n-1)(n-2)}{3!}x^3 + \cdots\]</p>
-    <p><strong>Exemple :</strong> \( (1 + x)^{1/2} = 1 + \frac{1}{2}x - \frac{1}{8}x^2 + \frac{1}{16}x^3 - \cdots \)</p>
-  </div>
+      <div class="example-box">
+        <strong>Exemple :</strong>
+        <p>Dans \( (2x + 3)^5 \), le 3<sup>e</sup> terme est :</p>
+        <p>\[T_3 = \binom{5}{2} (2x)^3 \cdot 3^2 = 10 \cdot 8x^3 \cdot 9 = 720x^3\]</p>
+      </div>
+    </div>
 
-  <div class="tab-content" id="coefficients">
-    <h2>Coefficients Binomiaux</h2>
-    <p>\[\binom{n}{r} = \binom{n}{n-r},\quad \sum_{r=0}^n \binom{n}{r} = 2^n\]</p>
-    <p>Plus grand coefficient :
-      <ul>
-        <li>Si \( n \) est pair : \( \binom{n}{n/2} \)</li>
-        <li>Si \( n \) est impair : \( \binom{n}{(n-1)/2} \) et \( \binom{n}{(n+1)/2} \)</li>
-      </ul>
-    </p>
-    <p><strong>Exemple :</strong> \( \binom{6}{3} = 20 \), \( \binom{8}{4} = 70 \)</p>
-  </div>
+    <div class="tab-content" id="middle" role="tabpanel" aria-labelledby="middle-tab">
+      <h2>🎪 Terme(s) du Milieu</h2>
+      
+      <section class="content-section">
+        <h3>Si \( n \) est pair</h3>
+        <div class="formula-box">
+          <p>\[\text{Terme du milieu} = T_{\frac{n}{2} + 1}\]</p>
+        </div>
+        <p class="note">Il y a un seul terme du milieu.</p>
+      </section>
 
-  <div class="tab-content" id="results">
-    <h2>Résultats Importants</h2>
-    <ul>
-      <li>\[\sum_{r=0}^n \binom{n}{r} = 2^n\]</li>
-      <li>\[\sum_{r=0}^{n} (-1)^r \binom{n}{r} = 0\]</li>
-      <li>\[\sum_{r=0}^{n} r \binom{n}{r} = n \cdot 2^{n-1}\]</li>
-      <li>\[\sum_{r=0}^{n} r^2 \binom{n}{r} = n(n+1) \cdot 2^{n-2}\]</li>
-      <li>\[\sum_{k=0}^{n} \binom{n}{k}^2 = \binom{2n}{n}\]</li>
-      <li>\[\binom{n}{0} + \binom{n}{2} + \binom{n}{4} + \cdots = \binom{n}{1} + \binom{n}{3} + \cdots = 2^{n-1}\]</li>
-    </ul>
-    <p><strong>Exemple :</strong> Pour \( n = 4 \) :</p>
-    <p>\[\sum_{r=0}^{4} \binom{4}{r} = 1 + 4 + 6 + 4 + 1 = 16 = 2^4\]</p>
-    <p>\[\sum_{r=0}^{4} (-1)^r \binom{4}{r} = 1 - 4 + 6 - 4 + 1 = 0\]</p>
-  </div>
+      <section class="content-section">
+        <h3>Si \( n \) est impair</h3>
+        <div class="formula-box">
+          <p>\[T_{\frac{n+1}{2}},\quad T_{\frac{n+3}{2}}\]</p>
+        </div>
+        <p class="note">Il y a deux termes du milieu.</p>
+      </section>
+
+      <div class="example-box">
+        <strong>Exemple :</strong>
+        <p>Dans \( (x + 1)^4 \), le terme du milieu est :</p>
+        <p>\[T_3 = \binom{4}{2}x^2 = 6x^2\]</p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="fractional" role="tabpanel" aria-labelledby="fractional-tab">
+      <h2>🔢 Théorème Binomial Fractionnaire</h2>
+      
+      <section class="content-section">
+        <h3>Condition : \( |x| < 1 \), \( n \in \mathbb{Q} \)</h3>
+        <div class="formula-box">
+          <p>\[(1 + x)^n = 1 + nx + \frac{n(n-1)}{2!}x^2 + \frac{n(n-1)(n-2)}{3!}x^3 + \cdots\]</p>
+        </div>
+        <p class="note">Cette série est infinie et converge pour \( |x| < 1 \).</p>
+      </section>
+
+      <div class="example-box">
+        <strong>Exemple :</strong>
+        <p>\( (1 + x)^{1/2} = 1 + \frac{1}{2}x - \frac{1}{8}x^2 + \frac{1}{16}x^3 - \cdots \)</p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="coefficients" role="tabpanel" aria-labelledby="coefficients-tab">
+      <h2>🔣 Coefficients Binomiaux</h2>
+      
+      <section class="content-section">
+        <h3>Propriétés fondamentales</h3>
+        <div class="formula-box">
+          <p>\[\binom{n}{r} = \binom{n}{n-r}\]</p>
+          <p>\[\sum_{r=0}^n \binom{n}{r} = 2^n\]</p>
+        </div>
+      </section>
+
+      <section class="content-section">
+        <h3>Plus grand coefficient</h3>
+        <ul class="property-list">
+          <li>Si \( n \) est pair : \( \binom{n}{n/2} \)</li>
+          <li>Si \( n \) est impair : \( \binom{n}{(n-1)/2} \) et \( \binom{n}{(n+1)/2} \)</li>
+        </ul>
+      </section>
+
+      <div class="example-box">
+        <strong>Exemples :</strong>
+        <p>\( \binom{6}{3} = 20 \), \( \binom{8}{4} = 70 \)</p>
+      </div>
+    </div>
+
+    <div class="tab-content" id="results" role="tabpanel" aria-labelledby="results-tab">
+      <h2>⭐ Résultats Importants</h2>
+      
+      <section class="content-section">
+        <h3>Identités remarquables</h3>
+        <ul class="formula-list">
+          <li>\[\sum_{r=0}^n \binom{n}{r} = 2^n\]</li>
+          <li>\[\sum_{r=0}^{n} (-1)^r \binom{n}{r} = 0\]</li>
+          <li>\[\sum_{r=0}^{n} r \binom{n}{r} = n \cdot 2^{n-1}\]</li>
+          <li>\[\sum_{r=0}^{n} r^2 \binom{n}{r} = n(n+1) \cdot 2^{n-2}\]</li>
+          <li>\[\sum_{k=0}^{n} \binom{n}{k}^2 = \binom{2n}{n}\]</li>
+          <li>\[\binom{n}{0} + \binom{n}{2} + \binom{n}{4} + \cdots = \binom{n}{1} + \binom{n}{3} + \cdots = 2^{n-1}\]</li>
+        </ul>
+      </section>
+
+      <div class="example-box">
+        <strong>Exemple pour \( n = 4 \) :</strong>
+        <p>\[\sum_{r=0}^{4} \binom{4}{r} = 1 + 4 + 6 + 4 + 1 = 16 = 2^4\]</p>
+        <p>\[\sum_{r=0}^{4} (-1)^r \binom{4}{r} = 1 - 4 + 6 - 4 + 1 = 0\]</p>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>© 2025 - Carte Conceptuelle Interactive du Théorème Binomial</p>
+  </footer>
 
   <script src="script.js"></script>
 </body>

@@ -1,43 +1,321 @@
+/* ===== Variables CSS ===== */
+:root {
+  --primary-color: #9c27b0;
+  --primary-light: #e1bee7;
+  --primary-dark: #7b1fa2;
+  --accent-color: #ba68c8;
+  --bg-color: #f7f7f7;
+  --card-bg: #ffffff;
+  --text-color: #333;
+  --text-light: #666;
+  --shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  --shadow-hover: 0 6px 12px rgba(0, 0, 0, 0.15);
+  --border-radius: 10px;
+  --transition: all 0.3s ease;
+}
+
+/* ===== Reset & Base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
 body {
-  font-family: Arial, sans-serif;
-  margin: 20px;
-  background: #f7f7f7;
-  color: #333;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: linear-gradient(135deg, #f5f7fa 0%, #e8eaf6 100%);
+  color: var(--text-color);
+  line-height: 1.6;
+  min-height: 100vh;
+  padding: 20px;
 }
+
+/* ===== Header ===== */
+header {
+  text-align: center;
+  margin-bottom: 40px;
+  animation: fadeInDown 0.6s ease;
+}
+
 h1 {
-  text-align: center;
-  color: #9c27b0;
+  color: var(--primary-color);
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.1);
 }
+
+.subtitle {
+  color: var(--text-light);
+  font-size: 1.1rem;
+  font-style: italic;
+}
+
+/* ===== Main Container ===== */
+main {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* ===== Tabs Navigation ===== */
 .tabs {
-  text-align: center;
-  margin-bottom: 20px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+  margin-bottom: 30px;
+  animation: fadeIn 0.8s ease;
 }
+
 .tab-button {
-  padding: 10px 20px;
-  margin: 2px;
-  background: #e1bee7;
-  border: none;
+  padding: 12px 24px;
+  background: var(--card-bg);
+  border: 2px solid var(--primary-light);
+  color: var(--primary-color);
   cursor: pointer;
-  border-radius: 5px;
-  font-weight: bold;
-  transition: background 0.3s;
+  border-radius: var(--border-radius);
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: var(--transition);
+  box-shadow: var(--shadow);
 }
-.tab-button:hover,
+
+.tab-button:hover {
+  background: var(--primary-light);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
+}
+
 .tab-button.active {
-  background: #ba68c8;
+  background: var(--primary-color);
   color: white;
+  border-color: var(--primary-dark);
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-hover);
 }
+
+.tab-button:focus {
+  outline: 3px solid var(--accent-color);
+  outline-offset: 2px;
+}
+
+/* ===== Tab Content ===== */
 .tab-content {
   display: none;
-  padding: 20px;
-  background: #ffffff;
-  border-radius: 10px;
-  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  padding: 40px;
+  background: var(--card-bg);
+  border-radius: var(--border-radius);
+  box-shadow: var(--shadow-hover);
+  animation: fadeInUp 0.5s ease;
 }
+
 .tab-content.active {
   display: block;
 }
-p {
-  font-size: 1.1em;
-  line-height: 1.6;
+
+.tab-content h2 {
+  color: var(--primary-color);
+  font-size: 2rem;
+  margin-bottom: 25px;
+  padding-bottom: 15px;
+  border-bottom: 3px solid var(--primary-light);
+}
+
+.tab-content h3 {
+  color: var(--primary-dark);
+  font-size: 1.4rem;
+  margin-top: 20px;
+  margin-bottom: 15px;
+}
+
+/* ===== Content Sections ===== */
+.content-section {
+  margin-bottom: 30px;
+}
+
+.formula-box {
+  background: linear-gradient(135deg, #f3e5f5 0%, #e1bee7 100%);
+  padding: 25px;
+  border-radius: var(--border-radius);
+  border-left: 5px solid var(--primary-color);
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+
+.formula-box p {
+  font-size: 1.2rem;
+  text-align: center;
+  margin: 10px 0;
+}
+
+.example-box {
+  background: linear-gradient(135deg, #fff9c4 0%, #fff59d 100%);
+  padding: 20px;
+  border-radius: var(--border-radius);
+  border-left: 5px solid #fbc02d;
+  margin: 20px 0;
+  box-shadow: var(--shadow);
+}
+
+.example-box strong {
+  color: #f57f17;
+  font-size: 1.1rem;
+  display: block;
+  margin-bottom: 10px;
+}
+
+.note {
+  background: #e3f2fd;
+  padding: 12px 18px;
+  border-radius: 8px;
+  border-left: 4px solid #2196f3;
+  margin: 15px 0;
+  font-style: italic;
+  color: #1565c0;
+}
+
+/* ===== Lists ===== */
+.property-list,
+.formula-list {
+  list-style: none;
+  padding-left: 0;
+}
+
+.property-list li,
+.formula-list li {
+  padding: 12px 20px;
+  margin: 10px 0;
+  background: #f5f5f5;
+  border-radius: 8px;
+  border-left: 4px solid var(--accent-color);
+  transition: var(--transition);
+}
+
+.property-list li:hover,
+.formula-list li:hover {
+  background: var(--primary-light);
+  transform: translateX(5px);
+}
+
+/* ===== Footer ===== */
+footer {
+  text-align: center;
+  margin-top: 50px;
+  padding: 20px;
+  color: var(--text-light);
+  font-size: 0.9rem;
+}
+
+/* ===== Animations ===== */
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* ===== Responsive Design ===== */
+@media (max-width: 768px) {
+  body {
+    padding: 10px;
+  }
+
+  h1 {
+    font-size: 1.8rem;
+  }
+
+  .subtitle {
+    font-size: 0.95rem;
+  }
+
+  .tabs {
+    gap: 8px;
+  }
+
+  .tab-button {
+    padding: 10px 16px;
+    font-size: 0.85rem;
+  }
+
+  .tab-content {
+    padding: 25px 20px;
+  }
+
+  .tab-content h2 {
+    font-size: 1.6rem;
+  }
+
+  .tab-content h3 {
+    font-size: 1.2rem;
+  }
+
+  .formula-box,
+  .example-box {
+    padding: 15px;
+  }
+
+  .formula-box p {
+    font-size: 1rem;
+  }
+}
+
+@media (max-width: 480px) {
+  h1 {
+    font-size: 1.5rem;
+  }
+
+  .tab-button {
+    padding: 8px 12px;
+    font-size: 0.8rem;
+  }
+
+  .tab-content {
+    padding: 20px 15px;
+  }
+
+  .tab-content h2 {
+    font-size: 1.4rem;
+  }
+}
+
+/* ===== Print Styles ===== */
+@media print {
+  body {
+    background: white;
+  }
+
+  .tabs {
+    display: none;
+  }
+
+  .tab-content {
+    display: block !important;
+    page-break-inside: avoid;
+    box-shadow: none;
+    border: 1px solid #ddd;
+    margin-bottom: 20px;
+  }
 }
